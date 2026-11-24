@@ -29,7 +29,7 @@ $$('#menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
 /* ---------- typing effect ---------- */
-const words = ['Front-End Developer', 'Website Builder', 'UI Designer'];
+const words = ['front-end developer', 'website builder', 'UI designer'];
 const typed = $('#typed');
 let w = 0, c = 0, deleting = false;
 (function type() {
@@ -46,35 +46,45 @@ function countUp(el) {
   const target = +el.dataset.count, suffix = el.dataset.suffix || '';
   const start = performance.now(), dur = 1400;
   (function tick(now) {
-    const p = Math.min((now - start) / dur, 1);
+    const p = clamp((now - start) / dur);
     el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
     if (p < 1) requestAnimationFrame(tick);
   })(start);
 }
+function reveal(el) {
+  if (el.classList.contains('in')) return;
+  el.classList.add('in');
+  $$('[data-count]', el).forEach(countUp);
+  io.unobserve(el);
+}
 const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    $$('[data-count]', e.target).forEach(countUp);
-    io.unobserve(e.target);
-  });
+  entries.forEach((e) => { if (e.isIntersecting) reveal(e.target); });
 }, { threshold: 0.12 });
 $$('.reveal').forEach((el) => io.observe(el));
 
-/* ---------- statement: words light up as you scroll ---------- */
+/* ---------- gallery: duplicate each row so the slide loops seamlessly ---------- */
+$$('.g-track').forEach((t) => {
+  [...t.children].forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); t.appendChild(d); });
+});
+
+/* ---------- about: words light up as you scroll ---------- */
 const stmt = $('#words');
 stmt.innerHTML = stmt.textContent.trim().split(/\s+/).map((t) => `<span class="w">${t}</span>`).join(' ');
 const sw = $$('.w', stmt);
 
 /* ---------- scroll: progress bar + statement words ---------- */
-const bar = $('#progress');
+const bar = $('#progress'), rail = $('#rail'), aboutWrap = $('#aboutWrap');
 function onScroll() {
   const h = document.documentElement;
-  bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
-  const r = stmt.getBoundingClientRect();
-  const p = clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.55 + r.height * 0.4));
-  const lit = Math.round(p * sw.length);
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+  bar.style.width = p * 100 + '%';
+  rail.style.top = p * 84 + '%';
+  nav.classList.toggle('scrolled', h.scrollTop > 40);
+  const r = aboutWrap.getBoundingClientRect(); // the about section is sticky, so measure its tall wrapper
+  const lit = Math.round(clamp((innerHeight * 0.5 - r.top) / (innerHeight * 1.1)) * sw.length);
   sw.forEach((s, i) => s.classList.toggle('on', i < lit));
+  // fallback in case the observer misses a fast jump (e.g. clicking a menu link)
+  $$('.reveal:not(.in)').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * 0.9) reveal(el); });
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
@@ -95,10 +105,11 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   const glow = $('#glow');
   addEventListener('mousemove', (e) => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
 
-  const photo = $('.hero-photo');
+  const avatar = $('.hero-avatar img'), title = $('#heroTitle');
   addEventListener('mousemove', (e) => {
-    const x = (e.clientX / innerWidth - 0.5) * 16, y = (e.clientY / innerHeight - 0.5) * 16;
-    photo.style.translate = `${x}px ${y}px`;
+    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    avatar.style.translate = `${x * 18}px ${y * 10}px`;
+    title.style.translate = `${x * -10}px ${y * -6}px`;
   });
 
   $$('.btn').forEach((b) => {
@@ -109,13 +120,10 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     b.addEventListener('mouseleave', () => { b.style.transform = ''; });
   });
 
-  $$('.shot').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  const objs = $$('.obj');
+  addEventListener('mousemove', (e) => {
+    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    objs.forEach((o) => { const d = +o.dataset.depth; o.style.translate = `${x * 40 * d}px ${y * 30 * d}px`; });
   });
 }
 

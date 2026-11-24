@@ -1,0 +1,8 @@
+# keep the repo to the website itself
+.DS_Store
+*.mp4
+freelance-poster.png
+avatar-src/
+promo-source/
+backup-*/
+vendor/
