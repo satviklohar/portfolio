@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browsers — Satvik Lohar</title>
+  <meta name="description" content="Jape, the web browser Satvik Lohar built from scratch for desktop (macOS, Windows, Linux) and Android.">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Browsers — Satvik Lohar">
+  <meta property="og:description" content="Jape: a fast, private browser built on Chromium, for desktop and Android.">
+  <meta property="og:image" content="img/browsers/hero-1280.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237b2ff7'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'%3ESL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-browsers">
+  <a class="skip" href="#jape">Skip to content</a>
+
+  <div class="progress" id="progress"></div>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="glow" id="glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html">SL<span>.</span></a>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html#statement">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#work">Projects</a>
+      <a href="browsers.html" class="active" aria-current="page">Browsers</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </header>
+
+  <main>
+    <!-- INTRO -->
+    <section class="br-hero">
+      <span class="kicker">Built from scratch</span>
+      <h1 class="br-title"><span class="ln"><span>My</span></span> <span class="ln"><span>Browsers</span></span></h1>
+      <p class="br-lead">I don't only build websites — I built the browser you open them in. Meet <b>Jape</b>, a fast, private browser on Chromium, for your desktop and your phone.</p>
+
+      <div class="br-window" id="brWindow">
+        <div class="br-bar" aria-hidden="true"><i></i><i></i><i></i><span>Jape</span></div>
+        <img src="img/browsers/hero-1280.webp" srcset="img/browsers/hero-1280.webp 1280w, img/browsers/hero.webp 2400w" sizes="(max-width: 1180px) 92vw, 1100px" alt="Jape browser home page with sidebar, search box, quick links and site-time stats" width="2400" height="1500">
+      </div>
+    </section>
+
+    <!-- 01: DESKTOP -->
+    <section id="jape" class="br-block">
+      <article class="pcard br-card reveal" style="--ac:#ff6a6a">
+        <header>
+          <b>01</b>
+          <img class="br-logo" src="img/browsers/jape-logo.svg" alt="" width="44" height="44">
+          <div><small>Desktop browser · macOS, Windows, Linux</small><h3>Jape</h3></div>
+          <a class="live" href="https://github.com/satviklohar/jape/releases/latest" target="_blank" rel="noopener">Download ↗</a>
+        </header>
+        <p>A full desktop web browser built on Chromium with Electron. It blocks ads and trackers, keeps separate identities for work and clients, and packs tools for focused work — split view, reader mode, web panels, a screenshot editor and an AI assistant — straight into the browser.</p>
+        <div class="stats br-stats">
+          <div><b data-count="3" data-suffix="">0</b><span>Platforms</span></div>
+          <div><b data-count="15" data-suffix="+">0</b><span>Built-in tools</span></div>
+          <div><b data-count="100" data-suffix="%">0</b><span>Hand-built</span></div>
+        </div>
+      </article>
+
+      <div class="br-features">
+        <figure class="br-feat reveal"><img src="img/browsers/split.webp" alt="Two pages side by side in split view" loading="lazy" width="960" height="600"><figcaption><h3>Split view</h3><p>Two pages side by side in one window.</p></figcaption></figure>
+        <figure class="br-feat reveal"><img src="img/browsers/peek.webp" alt="A link preview floating over the current page" loading="lazy" width="960" height="600"><figcaption><h3>Peek</h3><p>Shift-click a link to preview it without leaving the page.</p></figcaption></figure>
+        <figure class="br-feat reveal"><img src="img/browsers/panels.webp" alt="WhatsApp open in a side drawer next to a web page" loading="lazy" width="960" height="600"><figcaption><h3>Web panels</h3><p>WhatsApp, Slack or Calendar in a side drawer that stays signed in.</p></figcaption></figure>
+        <figure class="br-feat reveal"><img src="img/browsers/screenshot.webp" alt="Screenshot editor with arrows, boxes and text" loading="lazy" width="960" height="600"><figcaption><h3>Screenshot &amp; annotate</h3><p>Capture a page, then draw, label and redact.</p></figcaption></figure>
+        <figure class="br-feat reveal"><img src="img/browsers/focus.webp" alt="Focus session timer blocking distracting sites" loading="lazy" width="960" height="600"><figcaption><h3>Focus sessions</h3><p>A timer that blocks distracting sites until it ends.</p></figcaption></figure>
+        <figure class="br-feat reveal"><img src="img/browsers/identities.webp" alt="Switching between Personal, Work and Client identities" loading="lazy" width="960" height="600"><figcaption><h3>Identities</h3><p>Separate Personal, Work and Client profiles with their own logins.</p></figcaption></figure>
+        <figure class="br-feat reveal"><img src="img/browsers/spaces.webp" alt="Tabs organised into spaces in the sidebar" loading="lazy" width="960" height="600"><figcaption><h3>Spaces &amp; tabs</h3><p>A vertical tab sidebar that keeps big sessions tidy.</p></figcaption></figure>
+        <figure class="br-feat reveal"><img src="img/browsers/ai.webp" alt="AI assistant summarizing the open tabs" loading="lazy" width="960" height="600"><figcaption><h3>AI assistant</h3><p>Summarize and compare tabs, write emails, explain code.</p></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 02: ANDROID -->
+    <section id="android" class="br-block">
+      <article class="pcard br-card br-android reveal" style="--ac:#a78bfa">
+        <div class="br-android-copy">
+          <header>
+            <b>02</b>
+            <img class="br-logo" src="img/browsers/jape-logo.svg" alt="" width="44" height="44">
+            <div><small>Mobile browser · Android 8+</small><h3>Jape for Android</h3></div>
+          </header>
+          <p>The same priorities in a lighter app, written natively in Kotlin: private by default, with tabs that stay out of your way.</p>
+          <ul class="br-list">
+            <li>Quick setup with your search engine and Google account</li>
+            <li>Swipe the address bar to switch tabs, swipe a tab away to close it</li>
+            <li>Tab groups, a list view and tab search</li>
+            <li>Ads &amp; trackers blocked, HTTPS-Only and private tabs</li>
+          </ul>
+          <a class="live" href="https://github.com/satviklohar/jape/releases/download/v1.0.0/Jape-Android-1.1.0.apk" rel="noopener">Download APK ↗</a>
+        </div>
+        <div class="br-phones" aria-label="Jape for Android screenshots">
+          <img src="img/browsers/phone-welcome.webp" alt="Jape for Android welcome screen" loading="lazy" width="720" height="1425">
+          <img src="img/browsers/phone-tabs.webp" alt="Jape for Android tab grid with groups" loading="lazy" width="720" height="1425">
+          <img src="img/browsers/phone-blocking.webp" alt="Jape for Android blocking ads and trackers" loading="lazy" width="720" height="1425">
+        </div>
+      </article>
+    </section>
+
+    <!-- STACK -->
+    <section class="section">
+      <div class="head reveal">
+        <span class="kicker">Under the hood</span>
+        <h2>Built<br><span class="grad">with.</span></h2>
+      </div>
+      <div class="skill-groups reveal">
+        <div><h3>Desktop</h3><ul class="chips"><li>Electron</li><li>Chromium</li><li>TypeScript</li><li>Vite</li><li>Vitest</li></ul></div>
+        <div><h3>Android</h3><ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Android WebView</li></ul></div>
+        <div><h3>Ship</h3><ul class="chips"><li>GitHub Actions</li><li>Auto releases</li><li>.dmg · .exe · AppImage · APK</li></ul></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section contact">
+      <div class="head reveal">
+        <span class="kicker">Got an idea?</span>
+        <h2>Let's build<br><span class="grad">your app.</span></h2>
+        <p class="muted">Websites, desktop apps or something bigger — tell me what you have in mind and I'll reply within 24 hours.</p>
+      </div>
+      <div class="reveal br-cta">
+        <a class="pill" href="index.html#contact"><span>Contact me</span></a>
+        <a class="reach-link" href="https://github.com/satviklohar/jape" target="_blank" rel="noopener">Jape on GitHub <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Satvik Lohar · Freelance Front-End Developer</span>
+    <a href="index.html">← Back to home</a>
+  </footer>
+  <script src="browsers.js"></script>
+</body>
+</html>
